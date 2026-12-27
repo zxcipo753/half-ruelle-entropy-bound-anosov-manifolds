@@ -1066,8 +1066,11 @@ The companion script checks sample Jacobi and transport identities, radial evolu
 It also tests the moving final state in \eqref{eq:20} and discrete instances of the graph and restart formulas in Section~\ref{sec:green}.
 All estimates and limit arguments above are analytic.
 
+\paragraph{Formalization.}
+A companion Lean~4 archive (\texttt{half-ruelle-anosov-lean4-v201.tar.gz}; 54,560 declarations across 221 roots in Lean~4.35.0 with standard axioms only) formalizes the finite probability and operator entropy estimates, dual-energy divergence for nonexpanding past transfers, conditional cocycle growth, and two converse tests (\texttt{rejectProjectedPrices} and \texttt{rejectEnergyConverse}) for fixed original alphabets, observation scales, and past transfers. Arbitrary block-recoding projections, geometric realization, quantization, dispersion, time averaging, and the full semiclassical Theorems~\ref{th:main} and~\ref{th:average} remain analytic (see \texttt{SCOPE.md} in the companion archive).
+
 \paragraph{Author contributions and use of AI.}
-The authors gratefully acknowledge the assistance of AI tools (Antigravity and Codex) in proof exploration, mathematical verification, and manuscript preparation. All mathematical statements, proofs, and conclusions have been independently verified by the authors, who take full responsibility for the content of this work.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
 
 \begingroup
 \begin{thebibliography}{WP2}

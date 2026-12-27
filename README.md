@@ -61,3 +61,8 @@ The script uses the Python 3 standard library with assertions enabled. A success
 | Graph coordinates | Discrete symplectic products, 16 restarts and 12 flat comparisons |
 
 The script checks exact algebra in samples. The geometry, operator estimates, localization, entropy and limiting arguments are proved analytically.
+
+
+## Lean 4 Companion Archive (v2.0.1)
+
+The release archive `half-ruelle-anosov-lean4-v201.tar.gz` (54,560 declarations across 221 roots in Lean 4.35.0, standard axioms only) verifies the finite probability and operator entropy estimates, dual-energy divergence for nonexpanding past transfers, conditional cocycle growth, and converse tests (`rejectProjectedPrices`, `rejectEnergyConverse`) for fixed original alphabets, observation scales, and past transfers. Arbitrary block-recoding projections, geometric realization, quantization, dispersion, time averaging, and the full semiclassical Theorems 1–2 remain analytic (see `SCOPE.md`).
