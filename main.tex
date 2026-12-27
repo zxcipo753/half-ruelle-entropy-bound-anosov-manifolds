@@ -1,0 +1,848 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=6.25in,textheight=9.0in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The half-Ruelle entropy bound on closed Anosov manifolds},pdfauthor={Qian Peng and Peiwei Wu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\title{\vspace{-1.8em}\Large\bfseries The half-Ruelle entropy bound on closed Anosov manifolds}
+\author{Qian Peng\thanks{Corresponding author: z5682221@gmail.com.} \and Peiwei Wu}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+We prove that on a closed Riemannian manifold with Anosov geodesic flow, the Kolmogorov--Sinai entropy of every quantum limit is at least half the mean sum of its positive Lyapunov exponents.
+This proves the conjectured inequality of Anantharaman, Koch and Nonnenmacher in arbitrary dimension.
+The result holds for quasimodes of $-h^2\Delta_g$ at energy one with residual $o(h/\log(1/h))$, including nonergodic limits.
+We factor the polar Jacobi tensor through the unstable cocycle.
+This controls the spreading of a spherical wave and the transport of its derivatives even on geodesics along which the wavefront contracts locally.
+Interpolation of ordered products then recovers the entropy of finite orbit names.
+\end{abstract}
+
+\section{Introduction}
+
+Ruelle's inequality bounds the entropy of an invariant probability by its average rate of expansion in the unstable directions.
+For measures arising from Laplace eigenfunctions, Anantharaman, Koch and Nonnenmacher asked whether half of that expansion is a lower bound for the entropy \cite[(2.6)]{AKN}.
+We prove this inequality under the sole dynamical assumption that the geodesic flow is Anosov.
+
+Let $(M,g)$ be a smooth closed Riemannian manifold of dimension $d\ge2$.
+Write $X=S^*M$ and let $g^t$ denote its unit-speed geodesic flow, with unstable bundle $E^u$.
+We work in complex $L^2(M,d\mathrm{vol}_g)$, with $\Delta_g=\operatorname{div}\nabla$ and natural logarithms.
+Put
+\[
+ H_h=-h^2\Delta_g,\qquad L=\log(1/h),\qquad
+ D_\mu=\int_X\log|\det(Dg^1_x|_{E^u_x})|\,d\mu(x).
+\]
+For invariant $\mu$ the choice of continuous positive density on $E^u$ is immaterial, since changing it adds a coboundary.
+By the multiplicative ergodic theorem, $D_\mu$ is the integral of the sum of the positive Lyapunov exponents counted with multiplicity.
+
+\begin{theorem}\label{th:main}
+Suppose that $g^t$ is Anosov.
+Fix the metric and let $h\to0^+$ along any sequence.
+If $u_h\in\operatorname{Dom}(H_h)$ satisfies
+\[
+ \|u_h\|_2=1,\qquad \|(H_h-1)u_h\|_2=o(h/L),
+\]
+then every semiclassical measure $\mu$ of this sequence is an invariant probability on $X$ and satisfies
+\begin{equation}\label{eq:1}
+ h_{\mathrm{KS}}(\mu,g^1)\ge \tfrac12 D_\mu .
+\end{equation}
+\end{theorem}
+
+For an eigenfunction of $-\Delta_g$ with eigenvalue $\lambda^2$, take $h=\lambda^{-1}$.
+The bound concerns the whole limit, which may be nonergodic.
+It gives no separate inequality for each ergodic component.
+Throughout, constructions on the universal cover are made component by component.
+
+\subsection{Earlier bounds and the role of curvature}
+
+In our forward determinant convention the eigenfunction bound of \cite[Theorem~2.1, (2.3)]{AKN} reads
+\[
+ h_{\mathrm{KS}}(\mu,g^1)\ge D_\mu-\tfrac{d-1}{2}\lambda_{\max},
+ \qquad \lambda_{\max}=\lim_{t\to\infty}t^{-1}\log\sup_{x\in X}\|Dg_x^t\|.
+\]
+The difference between the conjectured and the proven lower bounds there is $((d-1)\lambda_{\max}-D_\mu)/2$.
+In dimension three, for instance, one expanding direction can grow more slowly than the other on the same orbit.
+In constant negative curvature all positive exponents coincide with $\lambda_{\max}$, and half-delocalization was established by Anantharaman and Nonnenmacher \cite{AN}.
+Rivi\`ere proved the half bound for eigenfunctions on Anosov surfaces \cite{R1} and on nonpositively curved surfaces \cite{R2}.
+For estimates depending on the width of a logarithmic spectral window see Eswarathasan \cite{E}.
+
+Wu and Peng studied sharp residual costs for zero-entropy limits on hyperbolic manifolds \cite{res} and in negative curvature \cite{WP}.
+Our earlier work \cite{neg} proves \eqref{eq:1} in strictly negative sectional curvature by interpolating ordered products.
+For closed real hyperbolic manifolds of dimension at least three, \cite{PW} gives a strict improvement over half.
+We make no claim of a strict improvement here.
+
+The geometric issue in extending \cite{neg} occurs already in transporting the first derivative of an amplitude.
+In negative curvature the inverse map between successive distance spheres is contracting.
+On an Anosov manifold a bound by a constant $C>1$ for a single inverse step would give $C^N$ after $N$ observations.
+Such a factor survives interpolation as an error of $\log C$ per observation.
+Section~\ref{sec:example} gives examples with both curvature signs in every dimension.
+
+We compare the Jacobi matrix of a distance sphere with the unstable matrix by an exact factorization.
+The determinant comparison costs a single ratio of endpoint factors.
+For derivatives we use the same factorization on every subinterval. A derivative created by a source term propagates from its time of creation to the endpoint by a single tensor map, even across intervening observations.
+This gives polynomial bounds at every fixed order.
+Sections~\ref{sec:polar}--\ref{sec:word} establish the resulting dispersion estimate.
+
+The scalar matrix elements of long products can have either sign or a complex phase.
+Following \cite[\S\S2--3]{neg}, we differentiate a weighted sum at zero, where the unobserved parts of each product act almost trivially on the initial state.
+Only the expectation of a single observation remains.
+Sections~\ref{sec:strip}--\ref{sec:names} give the argument and pass from these expectations to entropy.
+
+\subsection{Semiclassical conventions and the word estimate}
+We identify vectors and covectors by the metric.
+On a fixed compact annulus of positive speeds write $(x,\rho)$ for the covector with unit direction $x\in X$ and length $\rho$.
+The group and its classical flow are
+\[
+ U(t)=e^{-it(H_h-1)/(2h)},\qquad
+ \Phi^t(x,\rho)=(g^{\rho t}x,\rho).
+\]
+
+Fix a linear semiclassical quantization $Q$, for instance chartwise Weyl quantization with a square partition of unity, symmetric kernel cutoffs near the diagonal and the density conjugations for functions.
+Its principal symbol is the prescribed one and real symbols give self-adjoint operators.
+We use the fixed-symbol calculus, sharp G{\aa}rding inequality, elliptic parametrices and smooth functional calculus as in \cite{Z}.
+All symbols to which we apply this calculus are independent of the propagation time.
+
+Pass to a subsequence on which $\langle Q(a)u_h,u_h\rangle\to\int a\,d\mu$ for every $a\in C_c^\infty(T^*M)$.
+Sharp G{\aa}rding gives positivity.
+If $\psi\in C_c^\infty(\mathbb R)$ is one near $1$, the spectral theorem gives $\|(1-\psi(H_h))u_h\|=o(h/L)$ since $(1-\psi(s))/(s-1)$ is bounded.
+Taking arbitrarily small supports and using the principal symbol $\psi(|\xi|_g^2)$ gives a probability supported on $X$.
+Moreover $\langle[H_h,Q(a)]u_h,u_h\rangle=o(h)$, so the commutator formula gives invariance.
+For every fixed $K>0$ we have
+\begin{equation}\label{eq:2}
+ \sup_{|t|\le KL}\|(U(t)-I)u_h\|
+ \le \frac{KL}{2h}\|(H_h-1)u_h\|=o(1).
+\end{equation}
+
+Let $\pi$ denote base projection.
+We prove below that $d\pi:E^u_x\to x^\perp$ is an isomorphism, where $x^\perp$ denotes the perpendicular space in the base.
+In the corresponding base density put
+\[
+ B_x(t)=d\pi\,Dg^t_x(d\pi|_{E^u_x})^{-1},\qquad
+ j_t(x)=\log|\det B_x(t)|.
+\]
+
+Then $j$ is a continuous additive cocycle and $\int j_T\,d\mu=T D_\mu$ for positive integers $T$.
+
+Fix $0<b<\operatorname{inj}(M)/20$, an integer $T\ge1$ and a finite family of nonzero smooth compactly supported symbols $0\le q_i\le1$ in the annulus.
+For each $i$ assume there is a reference unit geodesic $c_i$ with
+\[
+ \pi\Phi^s(\supp q_i)\ \subset B(c_i(s),b)
+ \qquad(0\le s\le T).
+\]
+
+Set
+\begin{equation}\label{eq:3}
+ Q_i=Q(q_i),\quad U=U(T),\quad
+ J_i=\inf_{(x,\rho)\in\supp q_i}j_{\rho T}(x),\quad
+ w_i=e^{-J_i/2}.
+\end{equation}
+
+In particular we allow individual $w_i>1$.
+Let $P=\Psi(H_h)$, $0\le\Psi\le1$ smooth with compact support in a sufficiently small fixed neighborhood of 1.
+
+\begin{proposition}[Dispersion along an itinerary]\label{prop:word} For every $K,p>0$ there are $C,C_p,A,h_0>0$ such that for $0<h<h_0$, every integer $N\ge1$ with $NT\le KL$ and every word,
+\begin{equation}\label{eq:4}
+ \boxed{\displaystyle
+ \|(U Q_{i_N})\cdots(U Q_{i_1})P\|_{2\to2}
+ \ \le\ C (1+L)^A h^{-d/2}\prod_{a=1}^N w_{i_a} + C_p h^p .}
+\end{equation}
+
+The data in \eqref{eq:3} are independent of $K$ and $p$.
+The constants may depend on these data, the cutoff, $K,p$ and the metric.
+\end{proposition}
+
+In particular, the exponent $d/2$ is independent of $K$.
+The estimate also holds if $j$ in \eqref{eq:3} uses Sasaki volume on $E^u$.
+In fact the change from the base convention is $b_1(g^t x)-b_1(x)$ with $b_1(x)=\tfrac12\log\det(I+U^u(x)^2)$ by the graph description in Section~2.1.
+One changes density on the full segment in \eqref{eq:17} before applying the separate infima.
+
+Anantharaman's spatial estimate \cite[Theorem~1.3.3 and \S3]{A} uses consecutive pairs of spatial cutoffs and allows a factor $(1+O(\epsilon))^N$.
+The spherical representation below follows Wu and Peng \cite[Proposition~3.1]{WP}, who obtain the sharper input power $h^{-(d-1)/2}$ in negative curvature.
+We retain phase-space observations and dispense with the radial orthogonality argument.
+The fixed power in \eqref{eq:4} suffices because we can take $K$ arbitrarily large.
+
+\section{A point source and the hyperbolic splitting}\label{sec:polar}
+
+\subsection{Graphs over the base}
+
+By Klingenberg's theorem a closed Riemannian manifold with Anosov geodesic flow has no conjugate points.
+See Assouline and Mazzucchelli \cite[Theorem~A(iii)]{AM} for a proof.
+In particular the index form on compactly supported normal fields along any complete geodesic is nonnegative by the index lemma.
+On the simply connected cover the exponential map at each point is a diffeomorphism.
+Indeed it is nonsingular, and the pullback metric on the tangent space is complete by the radial distance estimate of the Gauss lemma and compactness of closed Euclidean balls. A complete local isometry onto the connected cover is a covering map, and the target is simply connected.
+Thus $R_z(p)=\operatorname{dist}(z,p)$ is smooth for $p\ne z$ on that cover.
+
+The contact form is invariant, so contraction in one time direction puts $E^s,E^u$ in the contact hyperplane.
+There the differential of the flow acts on transverse Jacobi data $(J,J')$.
+Preservation of the symplectic form and contraction make each subspace isotropic.
+Their direct sum is the contact plane, so both are Lagrangian of dimension $n=d-1$.
+
+We include the vertical transversality argument since a failure of this property would prevent us from using base determinants.
+With the curvature convention $J''+R(J,\dot c)\dot c=0$, the index form is
+\[
+ I(V,Z)=\int_{\mathbb R}\big(\langle V',Z'\rangle
+           -\langle R(V,\dot c)\dot c,Z\rangle\big)\,dt .
+\]
+
+If $(0,v)\in E^s$, take the corresponding field $J$ for $t\ge0$ and zero for $t<0$.
+Multiply this field by a smooth cutoff $\theta_R$ equal to one on $[0,R]$ and zero after $R+1$, with derivative bounded independently of $R$.
+The resulting continuous piecewise smooth field $V_R$ has
+\[
+ I(V_R,V_R)=\int_0^\infty |\theta'_R|^2|J|^2\,dt\longrightarrow0
+\]
+by integration by parts in the Jacobi equation and exponential decay.
+Nonnegativity extends to these fields by $H^1$ approximation.
+For every compactly supported smooth normal test field $Z$, Cauchy--Schwarz and integration by parts give
+\[
+ |I(V_R,Z)|^2\le I(V_R,V_R)I(Z,Z),\qquad
+ I(V_R,Z)=-\langle v,Z(0)\rangle
+\]
+for $R$ beyond the support of $Z$.
+Thus $v=0$.
+Reversing the half-line proves the assertion for $E^u$.
+Compactness and continuity give uniformly bounded inverse projections.
+The two bundles are graphs of continuous symmetric operators $U^u,U^s$, with $U^u-U^s$ invertible by directness.
+No positivity of either graph operator has been assumed.
+
+\subsection{One comparison for the whole segment}
+
+Fix a unit geodesic starting at $z$, and use parallel normal frames.
+Write $B(t),D(t)$ for the unstable and stable base matrices from this origin.
+Both start at $I$, with derivatives $U^u(0),U^s(0)$.
+The graph property gives $B'=U^u(t) B,\ D'=U^s(t)D$.
+Uniform hyperbolicity and the projection bounds give constants $C_0,\lambda>0$, uniform over all rays, such that
+\begin{equation}\label{eq:5}
+ \|B(u)B(t)^{-1}\|,\ \|D(t)D(u)^{-1}\|
+       \le C_0e^{-\lambda(t-u)} \qquad (0\le u\le t).
+\end{equation}
+
+Here $t,u$ measure distance.
+Let $A$ be the normal Jacobi matrix of polar coordinates, $A(0)=0,\ A'(0)=I$.
+Uniqueness for the Jacobi equation gives the exact identity
+\begin{equation}\label{eq:6}
+ \begin{aligned}
+ A(t)&=(B(t)-D(t))(U^u(0)-U^s(0))^{-1}\\
+     &=C(t)B(t)(U^u(0)-U^s(0))^{-1},\qquad C(t)=I-D(t)B(t)^{-1}.
+ \end{aligned}
+\end{equation}
+
+For every fixed $a>0$, $C,C^{-1}$ are bounded uniformly for $t\ge a$.
+In fact $\|C(t)-I\|\le C_0^2e^{-2\lambda t}$, while on the remaining compact range invertibility follows from the absence of conjugate points and uniformity from compactness modulo the covering group.
+Thus, for $a\le u\le t$,
+\begin{equation}\label{eq:7}
+ \begin{aligned}
+ A(u)A(t)^{-1}&= C(u) B(u)B(t)^{-1} C(t)^{-1},\\
+ \|A(u)A(t)^{-1}\|&\le C_a e^{-\lambda(t-u)},\\
+ \log|\det(A(t)A(u)^{-1})|
+   &= j_{t-u}(x_u)+\log|\det C(t)|-\log|\det C(u)|,
+ \end{aligned}
+\end{equation}
+where $x_u$ is the projected unit ray at distance $u$.
+These formulas preserve matrix order.
+They apply to unequal expansion rates and twisting eigendirections.
+
+Put $Y=\nabla R_z$ and identify $S=\nabla^2 R_z$ with a symmetric endomorphism.
+Then $S$ kills $Y$ and on the normal space equals $A'A^{-1}$.
+For example, differentiating the first expression in \eqref{eq:6} gives
+\begin{equation}\label{eq:8}
+ S(t)-U^u(t)=(U^u(t)-U^s(t))D(t)B(t)^{-1}C(t)^{-1}
+                       =O_a(e^{-2\lambda t})
+\end{equation}
+on normal spaces.
+This gives bounded Hessians and integrable shape error independent of any sign condition on curvature.
+
+Write $F_s$ for distance-$s$ outward motion from $z$, and $x_p$ for the unit direction of that motion at $p$, projected to $X$.
+The derivative of $F_{t-u}$ from radius $u$ to $t$ is $1\oplus A(t)A(u)^{-1}$ in radial and parallel normal frames.
+In particular the inverse differential on each such interval has norm at most a common $C_a'\ge1$.
+The transport factor at the endpoint is
+\begin{equation}\label{eq:9}
+ W_s(F_s p)=|\det dF_s(p)|^{-1/2}
+     \le C_a' e^{-j_s(x_p)/2},\qquad s\ge0,\quad R_z(p)\ge a,
+\end{equation}
+increasing the constant if necessary.
+The factor $W_s$ is bounded above uniformly even for partial segments, by \eqref{eq:5} and \eqref{eq:7}.
+The determinant ratio in \eqref{eq:7} uses only two endpoints regardless of the number of intervening observations.
+Applying a constant separately at every observation would lose this feature.
+
+\paragraph{Local contraction in a scalar equation.}
+For an illustration, take $B(t)=e^{t+2\sin t}$ and $u=B'/B=1+2\cos t$.
+The coefficient $\kappa=-u'-u^2$ in $J''+\kappa J=0$ changes sign. A second solution $B(t)\int_t^\infty B(v)^{-2}\,dv$ is comparable to $e^{-t}$.
+Yet the polar solution $A(t)=B(t)\int_0^t B(v)^{-2}\,dv$ satisfies
+\[
+ \frac{A'(\pi)}{A(\pi)}
+ =-1+\frac{e^{-2\pi}}{\int_0^\pi B(v)^{-2}\,dv}<0 .
+\]
+Indeed the integral over $[0,1/6]$ alone is at least $1/(6e)$.
+This example concerns the Jacobi equation along a ray.
+It illustrates why we use the bound on subintervals in \eqref{eq:7} even when a short step contracts the polar length.
+
+\section{Spatial derivatives along a ray}
+
+When taking spatial derivatives we hold the pole fixed.
+All estimates are uniform over poles, initial points a fixed distance from the pole, and initial frames.
+We never differentiate the splitting with respect to its base point. A polynomial bound at each fixed derivative order is enough.
+
+\subsection{An equation for covariant tensors}
+
+For a covariant $m$-tensor $V$, put
+\[
+ (\mathcal S_m V)(v_1,\ldots,v_m)
+ =\sum_{\nu=1}^m V(v_1,\ldots,Sv_\nu,\ldots,v_m),\qquad
+ \mathcal S_0=0.
+\]
+
+The solution operator of $(\nabla_Y+\mathcal S_m)V=0$ from radius $u$ to $t$ evaluates the initial tensor on the inverse differential of $F_{t-u}$ in every slot.
+Indeed one may test on vectors transported by $dF_{t-u}$, whose covariant derivatives along the ray are $S$ times those vectors.
+Thus the norm of this operator, denoted by $G_m(t,u)$, is bounded by $(C_a')^m$ whenever $t\ge u\ge a$.
+The operators compose exactly, including on mixed radial and normal slots.
+We use the tensor norm induced by the metric, so that the norm bound follows from the norm of the tensor power of the inverse differential.
+
+Apply this observation to the full ambient Hessian $S$.
+The Riccati equation on all slots is
+\[
+ \nabla_Y S=-S^2-\mathcal R_Y,\qquad
+ \mathcal R_Y(v,w)=\langle R(v,Y)Y,w\rangle .
+\]
+
+For $k\ge1$, $T_k=\nabla^k S$ satisfies
+\begin{equation}\label{eq:10}
+ (\nabla_Y+\mathcal S_{k+2})T_k=R_k,
+\end{equation}
+where $R_k$ is a sum of contractions involving $Y$, ambient curvature derivatives through order $k$, and $\nabla^j S$ for $j<k$.
+To see all top-order terms, use the identity for any covariant tensor $V$
+\[
+ (\nabla_Y\nabla V)(v)
+   =\nabla_v(\nabla_Y V)-\nabla_{Sv}V+
+        (\mathrm{Rm}(Y,v)\cdot V).
+\]
+
+Here the curvature acts on the tensor slots and the derivative slot $v$ has been filled.
+The first differentiation of $S^2$ contributes the two original slots, and the commutation contributes the new slot.
+Differentiating \eqref{eq:10} again preserves these slots and adds one more.
+Terms differentiating an existing coefficient $S$ in $\mathcal S_{k+2}$ involve strictly lower jets at the new order.
+In $\nabla^k\mathcal R_Y$, a derivative of $Y$ of order $j\ge1$ costs at most $j-1$ derivatives of $S$.
+This proves the asserted dependence by induction.
+
+Curvature derivatives are bounded on the cover.
+The initial jets on the sphere of radius $a$ are uniformly bounded by smoothness and compactness modulo deck transformations.
+Starting with \eqref{eq:8} and applying variation of constants using $G_{k+2}$ gives, for every $k$,
+\begin{equation}\label{eq:11}
+ |\nabla^k S(p)|\le C_k(1+R_z(p))^{m_k}\qquad (R_z(p)\ge a).
+\end{equation}
+
+Indeed the integral of a polynomial bound for the lower terms is again polynomial.
+This argument also treats mixed radial derivatives.
+On the portion with initial radii in a fixed bounded interval, all positive spatial derivatives of $R_z$ therefore cost at most a polynomial in elapsed distance.
+
+\subsection{Scalar transport, including jumps}
+
+Write $\mathcal D=\partial_t+\rho\nabla_Y$, with time again measured in the Schr{\"o}dinger convention and $\rho$ fixed in the positive annulus.
+Along the ray $p_t=F_{\rho t}p_0$ the homogeneous equation on $k$ slots uses $G_k(R_z(p_t),R_z(p_s))$.
+If $\mathcal D f=f_*$ for a scalar $f$, the same commutation as above gives
+\begin{equation}\label{eq:12}
+ (\mathcal D+\rho\mathcal S_k)\nabla^k f
+     =\nabla^k f_*+\mathcal L_k(f).
+\end{equation}
+
+Each term of $\mathcal L_k$ uses derivatives of $f$ of orders strictly below $k$, with coefficients polynomially bounded by \eqref{eq:11} when $a\le R_z(p_0)\le a_1<\infty$.
+For $k=0$ it is zero.
+This follows by differentiating once at a time and using the displayed commutation formula.
+
+At observation instants allow jumps $f^+=m f^-+v$, $|m|\le1$.
+At order $k$ the homogeneous jump is scalar multiplication by $m$, and the other terms are $\nabla^k v$ and derivatives of the multiplier times lower jets of $f^-$. A homogeneous solution across several intervals therefore evolves by \emph{one} $G_k$ times the product of those scalars.
+On a time range $[0,t]$ a bound for the jet is $(C_a')^k$ times the sum of its initial norm, the integral of the norms of the inhomogeneous terms in \eqref{eq:12}, and the sum of the norms of the inhomogeneous jump terms.
+This follows by inserting each source at its own time and propagating to the endpoint.
+More explicitly, let $G(t,s)=G_k(R_z(p_t),R_z(p_s))$, and write
+\[
+ \mathcal U_k(t,s)=G(t,s)\prod_{s<\tau\le t}m_\tau(p_\tau)
+\]
+for transport between right limits, with the product over observation times.
+If $b_k$ is the continuous source on the right of \eqref{eq:12} and $v_{k,\tau}$ the inhomogeneous jump, the value after time $t$ is
+\[
+ \nabla^k f(t^+)=\mathcal U_k(t,0)\nabla^k f(0^+)
+  +\int_0^t\mathcal U_k(t,s)b_k(s)\,ds
+  +\sum_{0<\tau\le t}\mathcal U_k(t,\tau)v_{k,\tau}.
+\]
+The initial jump is included in $f(0^+)$.
+This formula requires no division by $m_\tau$ and remains valid when a multiplier vanishes.
+There are at most $1+t/T$ observations.
+In particular, polynomial bounds on the sources and multiplier derivatives give polynomial bounds on jets by induction.
+
+On $R_z(p)>\rho t+a$ define $W(t,p)=W_{\rho t}(p)>0$ using \eqref{eq:9}, and $\ell=\log W$.
+The Jacobian equation gives
+\[
+ \mathcal D\ell=-\rho\,\Delta_gR_z/2,\qquad \ell(0,\cdot)=0.
+\]
+
+By \eqref{eq:11}--\eqref{eq:12}, all fixed spatial derivatives of $\ell$ are polynomially bounded in $1+t$ along rays starting with $a<R_z(p_0)\le a_1$.
+In particular derivatives of $W$ divided by $W$ are polynomially bounded.
+This step incurs no small-denominator loss when the wave has spread.
+
+\section{Proof of the word estimate}\label{sec:word}
+
+\subsection{Decomposing the input once}
+
+It suffices to propagate families of waves
+\[
+ e^{i\rho R_{z(y)}(p)/h}c(p,y,\rho)
+\]
+in small injective patches.
+As $y$ ranges over a bounded coordinate disk of dimension $d-1$, the pole $z(y)$ moves transversely to the central geodesic a short fixed distance behind the patch.
+The smooth amplitude $c$ is compactly supported where $a<R_{z(y)}(p)<a_1$, with a fixed margin at both ends.
+The support in the base fits in a ball of radius $b$.
+These waves are defined in lifts of the patches and are extended by zero.
+
+For the justification, use the operators
+\[
+ \mathcal T f(p)=(2\pi h)^{-d/2}
+       \int e^{i\rho R_{z(y)}(p)/h}c(p,y,\rho)f(y,\rho)\,dy\,d\rho .
+\]
+
+The map $(y,\rho)\mapsto \rho\,d_p R_{z(y)}$ is a local diffeomorphism at the central point.
+One may choose the pole disk on a small sphere centered at the central point, where the claim follows from polar coordinates and the length parameter.
+Shrink the patches so the same holds, with injectivity, for the gradient averaged on the coordinate segment joining any two spatial points in the patch.
+Indeed, on a convex parameter patch the derivative of the averaged map is uniformly close to a fixed invertible matrix, which gives a lower Lipschitz bound.
+The kernel of $\mathcal T\mathcal T^*$ becomes a pseudodifferential kernel by using this averaged gradient as the momentum variable.
+Its principal symbol is $|c|^2$ times a positive smooth Jacobian and density factor at the inverse parameter.
+Thus $\mathcal T$ is uniformly bounded on $L^2$.
+Choose finitely many patches whose elliptic regions cover the microsupport of $P$, contained in the compact set $\{|\xi|_g^2\in\supp\Psi\}$.
+For any prescribed order $M_0$, a right parametrix $B_h$ for the sum of the $\mathcal T_\beta\mathcal T_\beta^*$ there gives
+\begin{equation}\label{eq:13}
+ P=\sum_\beta\mathcal T_\beta F_{\beta,h}+O_{2\to2}(h^{M_0}),
+ \qquad F_{\beta,h}=\mathcal T_\beta^* B_h P,\qquad
+ \sup_h\|F_{\beta,h}\|<\infty .
+\end{equation}
+
+In particular one integration and one normalization $h^{-d/2}$ suffice for a whole word.
+No derivative in the parameters will be applied to $F_{\beta,h}u$.
+
+\subsection{The formal expansion on the cover}
+
+Fix $(y,\rho)$ and suppress the input normalization.
+Use the single real phase
+\[
+ \varphi(t,p)=\rho R_{z(y)}(p)-t(\rho^2-1)/2 .
+\]
+
+It solves $\partial_t\varphi+(|d\varphi|^2-1)/2=0$.
+Start the amplitude at $c$.
+Up to order $m$ write the wave as
+\[
+       e^{i\varphi/h} W(t,p)\sum_{l=0}^m h^l f_l(t,p)
+\]
+with $f_0(0^-)=c$, $f_l(0^-)=0$ for $l>0$, before the first observation.
+In the observation formulas, $d$ acts on the spatial variables alone.
+Between observations substitution into $ih\partial_t-(H_h-1)/2$ gives
+\begin{equation}\label{eq:14}
+ \mathcal D f_l=\tfrac i2 W^{-1}\Delta_g(W f_{l-1}),\qquad f_{-1}=0.
+\end{equation}
+
+Indeed, for any smooth amplitude $a_0$ the eikonal equation gives
+\[
+ e^{-i\varphi/h}(ih\partial_t-(H_h-1)/2)(e^{i\varphi/h}a_0)
+ = ih(\mathcal D+\rho\Delta_gR_z/2)a_0+(h^2/2)\Delta_g a_0.
+\]
+
+The first-order operator in parentheses kills $W$.
+The right side of \eqref{eq:14} involves
+\[
+ W^{-1}\Delta_g(W f)=\Delta_g f+2\langle d\ell,df\rangle
+                         +(\Delta_g\ell+|d\ell|^2)f .
+\]
+
+All its coefficients and their fixed spatial derivatives have polynomial bounds on the rays in question.
+
+At $t=(r-1)T$, for $i=i_r$, the rule for the observation is
+\begin{equation}\label{eq:15}
+ f_l^+= q_i(p,d\varphi)\,f_l^-+
+      \sum_{j=1}^l W^{-1}\mathcal B_{i,j,t}(W f_{l-j}^-).
+\end{equation}
+
+Here symbols are pulled back to the cover.
+The differential operator $\mathcal B_{i,j,t}$ has order at most $2j$.
+Its coefficients vanish outside
+$\{p:(p,d\varphi(t,p))\in\supp q_i\}$, and their fixed spatial derivatives have polynomial bounds in $1+t$.
+These operators are the local coefficients of conjugation by the phase.
+For a fixed quantization these coefficients are obtained by lifting its local chart kernels and summing their contributions on overlaps.
+
+For clarity, in a chart the oscillatory kernel acting on an amplitude at $p'$, after removal of the output phase, has phase
+\[
+ (p-p')\cdot\xi+\varphi(t,p')-\varphi(t,p).
+\]
+
+Translate $\xi$ by the averaged spatial gradient of $\varphi$ on the segment.
+This gives the fixed bilinear phase $(p-p')\cdot\eta$.
+Taylor expansion by stationary phase at $(p',\eta)=(p,0)$ gives leading coefficient $q_i(p,d\varphi)$, and the $j$-th term differentiates the amplitude and the shifted kernel amplitude at most $2j$ times.
+This proves the support statement, including derivatives of symbols.
+We sum the principal terms from all overlapping charts before taking the modulus, so the leading multiplier is exactly $q_i(p,d\varphi)$.
+Chart densities and diagonal cutoffs enter as smooth coefficients.
+Uniform finite-order remainders cost finitely many spatial seminorms and powers of $1+t$, by \eqref{eq:11} and the bounded first derivative of the phase.
+Kernel cutoffs may be taken sufficiently close to the diagonal that segments used near the wave support stay a fixed distance from the pole.
+
+For an output point just outside the projected support, we use the same lift on a slightly larger ball and the smoothly extended zero amplitude.
+The coefficient estimates for $W$ are only needed on the support of the amplitude.
+The remaining off-diagonal kernels are $O(h^\infty)$ in operator norm.
+These arguments use the positive margin in the initial range of radii.
+
+\subsection{Support of all orders}
+
+We first solve the equations on the cover along rays starting with $R_z>a$.
+Coefficients are supported on rays starting in the initial compact support.
+Indeed differentiation is local, the transport in \eqref{eq:14} follows those same rays, and no source in \eqref{eq:14} or \eqref{eq:15} can create support on a disjoint open set of initial points.
+For the same reason every observed covector of a surviving ray belongs to the corresponding closed symbol support.
+More formally, intersect the initial support successively with the closed preimages of these supports under the ray motion up to the observation times.
+The support at any intermediate time is contained in the image of the latest such intersection.
+This induction also works at zeros of the principal multiplier where a positive-order term survives.
+Extension by zero across the domain boundary is smooth by the initial margin.
+
+At each time the support for a fixed input patch and word projects injectively to $M$.
+To see this, start with its one chosen lifted ball.
+At each observation at most one lift of the next initial ball can meet the current ball, since distinct lifts of its center have distance at least $2\operatorname{inj}(M)>4b$.
+If there is an intersection, lift the reference path with that initial center.
+All surviving rays stay in the corresponding lifted balls for the next interval, by continuity, uniqueness of a nearby lift and the tube hypothesis.
+If there is no intersection the coefficients vanish.
+This proves the assertion even if the allowed set of directions in a tube is disconnected.
+Enlarging the balls slightly preserves injectivity.
+Equivalently one may descend the wave by summing over lifts, with at most one contribution on the support.
+The Laplace operator is local under this descent, and \eqref{eq:15} gives precisely the local expansion downstairs.
+No deck transformation count enters the estimates.
+
+\subsection{Uniformity, truncation and conclusion}
+
+For each $l\ge0$ and each $k\ge0$,
+\begin{equation}\label{eq:16}
+ |\nabla^k f_l(t,p)|\le C_{l,k}(1+t)^{A_{l,k}}
+\end{equation}
+uniformly in the word, the parameters and the occupied rays, on both sides of every observation.
+Induct first on $l$, proving all fixed orders $k$ in turn.
+For $l=0$ the sources in \eqref{eq:14} and the sum in \eqref{eq:15} vanish.
+Use \eqref{eq:12} with scalar jumps of modulus at most one.
+For the induction step the spatial derivatives of the source in \eqref{eq:14} require at most $k+2$ derivatives at order $l-1$, and the differentiated sum in \eqref{eq:15} uses at most $k+2j$ derivatives at order $l-j$.
+Derivatives of $W$ in these expressions occur divided by $W$.
+Section~3.2 and the induction hypothesis therefore bound all these terms by polynomials.
+At order $l$ itself the remaining inhomogeneous terms in \eqref{eq:12} and at the jumps use strictly fewer than $k$ derivatives.
+The single homogeneous propagator estimate of Section~3.2 proves \eqref{eq:16}.
+In this double induction there is no cycle of derivative losses.
+At a fixed target $(l,k)$ all required pairs $(l',k')$ satisfy $2l'+k'\le 2l+k$.
+In particular taking $m$ large imposes no bound on $K$.
+
+Intermediate spatial seminorms of $W f_l$ are polynomially bounded by \eqref{eq:9}, \eqref{eq:16} and the bounds for $\ell$.
+At the endpoint of a surviving ray, additivity over the successive distances $\rho T$ gives the sharper bound
+\begin{equation}\label{eq:17}
+ W(NT,p)\le C_a' e^{-j_{\rho NT}(x_0)/2}
+       \le C_a'\prod_{r=1}^{N}w_{i_r} .
+\end{equation}
+
+Here $x_0$ is the initial unit direction of that ray.
+The ray at time $(r-1)T$ has direction $g^{\rho(r-1)T}x_0$ and length $\rho$, and lies in $\supp q_{i_r}$.
+The same weight multiplies every coefficient.
+The final truncated wave has $L^2$ norm bounded by the product in \eqref{eq:17} times a polynomial in $1+NT$, since the projected volume is bounded.
+
+At one observation, apply the fixed stationary phase expansion through order $m-l$ to the term with power $h^l$.
+The total discarded $L^2$ norm is $O_m(h^{m+1}(1+NT)^{A_m})$.
+On each free interval the equation error is $O_m(h^{m+2}(1+NT)^{A_m})$ in $L^2$ before dividing by $h$ in Duhamel's formula.
+The support and seminorm estimates above justify both bounds on the compact base, uniformly in the input parameters.
+Exact later free steps are unitary.
+Sharp G{\aa}rding applied after composition with the adjoint gives $\|Q_i\|\le1+Ch$, uniformly over the finite family.
+Telescoping with these \emph{exact} later steps costs at most $(1+Ch)^N$ times the sum of the errors.
+This factor is bounded as $h\to0$ for $NT\le KL$.
+Only the truncated coefficients must stay on the chosen lift.
+No support restriction on the discarded errors enters this argument.
+
+Restore \eqref{eq:13} and use Cauchy--Schwarz on each bounded parameter domain.
+The total error is at most
+\[
+ C_{m,K} h^{m+1-d/2}(1+L)^{A'_m}+O(h^{M_0}).
+\]
+
+Take $m+1-d/2>p$ and $M_0>p$.
+The truncated bound from \eqref{eq:17} acquires only the input power $h^{-d/2}$, which proves Proposition~\ref{prop:word}.\nobreak\hfill$\square$
+
+\section{Interpolation of ordered products}\label{sec:strip}
+
+Assume now that $\sum_i q_i=\chi(\rho^2)$ with $0\le\chi\le1$ compactly supported, smooth and identically one near 1.
+Take $\Psi=1$ near 1 supported in the interior of that plateau.
+Put $\alpha_i=\int_X q_i\,d\mu$.
+These form a probability vector.
+
+\begin{lemma}\label{lem:interpolation} If \eqref{eq:4} holds with some fixed finite $\gamma\ge0$ in place of $d/2$ for every $K,p>0$, then for every sequence of real numbers $s_i$ satisfying $\sum_i e^{s_i}w_i\le1$,
+\begin{equation}\label{eq:18}
+                   \sum_i\alpha_i s_i\le0 .
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+Fix the family, the block length $T$, the scores $s_i$ and $K>0$.
+Let $N=\lfloor KL/T\rfloor$, and use the inner product linear in the first variable.
+Define
+\[
+ V_h(z)=U\sum_i e^{zs_i}Q_i,\qquad
+ \mathcal F_h(z)=\langle V_h(z)^N P u_h,u_h\rangle .
+\]
+
+For each $h$ this is entire and bounded on $0\le\Re z\le1$.
+All boundary estimates below are uniform in $y\in\mathbb R$.
+
+On the boundary $z=iy$, the principal symbol of $U^*V_h(iy)$ has modulus at most $\sum q_i\le1$.
+All fixed symbol seminorms are uniformly bounded since only scalar phases vary.
+Composition with the adjoint and sharp G{\aa}rding give $\|V_h(iy)\|\le1+Ch$, hence $|\mathcal F_h(iy)|\le(1+Ch)^N=1+o(1)$.
+
+On the boundary $z=1+iy$, expand the \emph{ordered} power and apply \eqref{eq:4} to each word.
+This gives
+\[
+ |\mathcal F_h(1+iy)|
+ \le C(1+L)^A h^{-\gamma}\Big(\sum_i e^{s_i}w_i\Big)^N
+       +C_p h^p\Big(\sum_i e^{s_i}\Big)^N.
+\]
+
+Choose $p>1+(K/T)\max(0,\log\sum_i e^{s_i})$.
+Writing $S_*=\sum_i e^{s_i}$, we have $h^p S_*^N\le h^{p-(K/T)\max(0,\log S_*)}$, so the second term is $o(1)$.
+The first term is at most $C(1+L)^Ah^{-\gamma}$.
+
+Hadamard's three-lines theorem at $z=\sigma/N$, $0<\sigma\le1$, now gives
+\begin{equation}\label{eq:19}
+       \limsup_{h\to0}|\mathcal F_h(\sigma/N)|\le e^{\sigma\gamma T/K}.
+\end{equation}
+
+In fact $L/N\to T/K$ and $(\log C+A\log(1+L))/N\to0$ for this fixed $K$.
+
+To identify the first variation, set $V_0=V_h(0)$, $Q_s=\sum s_iQ_i$.
+Linearity and fixed functional calculus give $V_0=U\chi(H_h)+O_{2\to2}(h)$.
+For $0\le j\le N$ replacing the powers by those of $U\chi(H_h)$ or its adjoint costs $O(Nh(1+Ch)^N)=o(1)$.
+The cutoff powers have modulus at most one and are one near 1 uniformly in $j$.
+Hence by \eqref{eq:2},
+\[
+ V_0^jP u_h=u_h+o(1),\qquad (V_0^*)^j u_h=u_h+o(1)
+\]
+uniformly.
+This gives $\mathcal F_h(0)\to1$ and
+\begin{equation}\label{eq:20}
+ \frac{\mathcal F'_h(0)}{N}
+ =\frac1N\sum_{j=0}^{N-1}
+   \langle U Q_s V_0^j P u_h,(V_0^*)^{N-1-j}u_h\rangle
+ \ \longrightarrow\ \sum_i\alpha_i s_i=:a_* .
+\end{equation}
+
+The one remaining unitary can be moved to the second slot.
+Every use of near-invariance is on the original state.
+
+For $0\le t\le1/N$, $\|V_h(t)\|\le1+Ch+C't$, and the norms of $V_h',V_h''$ are bounded.
+Twice differentiating the power gives $N$ single and $N(N-1)$ ordered double insertions, so $|\mathcal F_h''(t)|\le C'' N^2$ throughout this interval for small $h$.
+Taking the real part of Taylor's formula and using \eqref{eq:19} gives
+\[
+ 1+\sigma a_*-C''\sigma^2\le\liminf_{h\to0}|\mathcal F_h(\sigma/N)|
+                      \le e^{\sigma\gamma T/K}.
+\]
+
+First send $\sigma\downarrow0$ to obtain $a_*\le\gamma T/K$.
+The left side is independent of $K$.
+Letting $K\to\infty$ proves \eqref{eq:18}.
+This order of limits requires only \eqref{eq:2} for fixed $K$.
+The weaker assumption $\|(H_h-1)u_h\|=O(h/L)$ would only give $O(K)$ by this argument in \eqref{eq:2}.
+\end{proof}
+
+By Proposition~\ref{prop:word} we may take $\gamma=d/2$ in Lemma~\ref{lem:interpolation}.
+For any strictly positive probability vector $p$, choose $s_i=\log p_i-\log w_i$.
+Then $\sum_i e^{s_i}w_i=1$ and the lemma gives $\tfrac12\sum_i\alpha_iJ_i\le-\sum_i\alpha_i\log p_i$.
+Letting $p$ tend to $\alpha$ along a segment from the uniform distribution gives
+\begin{equation}\label{eq:21}
+ \tfrac12\sum_i\alpha_i J_i\ \le\
+ H(\alpha):=-\sum_i\alpha_i\log\alpha_i .
+\end{equation}
+
+We use $0\log0=0$.
+In particular \eqref{eq:21} uses no positivity of the scalar matrix elements of long words.
+
+\section{Finite coding and passage to entropy}\label{sec:names}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+
+Fix $\eta>0$.
+Choose a finite Borel partition $\mathcal A$ of $X$ with $\mu$-null boundaries so fine that for $x,x'$ in the closure of a common atom
+\[
+ \sup_{0\le t\le1} d(\pi g^t x,\pi g^t x')<b/4,\qquad
+ |j_1(x)-j_1(x')|<\eta .
+\]
+
+Such partitions are obtained by successive differences of a finite cover by small balls with null boundaries.
+For atoms $C$, called names, of the partition $\bigvee_{r=0}^{T-1}g^{-r}\mathcal A$, the same base comparison holds up to $T$, and the oscillation of $j_T$ on each closure is at most $T\eta$.
+Invariance gives null name boundaries.
+By the entropy rate of this finite partition, for every sufficiently large integer $T$,
+\begin{equation}\label{eq:22}
+ H((\mu(C))_C)\le T(h_{\mathrm{KS}}(\mu,g^1)+\eta).
+\end{equation}
+
+Only the upper bound by metric entropy is used.
+No generating partition is required.
+
+Fix such a $T$.
+Use the interior of each positive-mass name as one open set.
+It has the full mass of the name because its boundary is null.
+Choose also a \emph{fixed finite} open cover of $X$ whose members have, on their closures, base diameter less than $b/2$ at every time in $[0,T]$ and $j_T$-oscillation at most $T\eta$.
+Compactness and continuity give this cover.
+This fixes a finite number of labels.
+For any $\zeta>0$ choose compact cores in the positive name interiors with total mass at least $1-\zeta$.
+Remove their union from each supplemental open set.
+Together with the name interiors the remaining opens cover $X$. A nonnegative smooth partition of unity subordinate to these opens gives functions $a_i$.
+On each core the corresponding name function equals one and all other functions vanish there.
+
+The vector $\alpha=(\int a_i\,d\mu)_i$ has $\ell^1$-distance at most $2\zeta$ from the name distribution padded by zeros on the supplemental labels.
+In fact the two pointwise vectors agree on the cores and each has norm one almost everywhere.
+Continuity of Shannon entropy on this \emph{fixed} finite simplex lets us take $\zeta$ so small that
+\[
+ H(\alpha)\le H((\mu(C))_C)+T\eta.
+\]
+
+The choice of $\zeta$ may depend on $T$ and on the cover.
+
+Extend by $q_i(x,\rho)=a_i(x)\chi(\rho^2)$.
+Choose $\chi$ with a plateau at one and support in a sufficiently narrow annulus about $1$ so that $|j_{\rho T}(x)-j_T(x)|\le T\eta$ there, and all the tubes of Section~1.2 hold.
+Indeed one may take a reference unit ray from each original set and use the extra displacement at most $T|\rho-1|$.
+Drop zero functions.
+For the remaining labels $\alpha_i=\int_X q_i\,d\mu=\int_X a_i\,d\mu$.
+For $a_i(x)>0$ the support comparison and the radial error give $J_i\ge j_T(x)-2T\eta$.
+Therefore
+\[
+ \sum_i\alpha_iJ_i\ge T D_\mu-2T\eta .
+\]
+
+All symbols are now fixed, so \eqref{eq:21} applies with no restriction on the logarithmic time constant $K$.
+Together with \eqref{eq:22} this yields
+\[
+ \tfrac12 T D_\mu-T\eta\le H(\alpha)
+                         \le T(h_{\mathrm{KS}}(\mu,g^1)+2\eta).
+\]
+
+Divide by $T$ and take $\eta\downarrow0$. \end{proof}
+
+\section{Metrics with both curvature signs}\label{sec:example}
+
+The distinction between negative curvature and the Anosov condition can be seen by a local change of metric.
+For the history of examples with positive curvature somewhere, see \href{https://doi.org/10.5802/jep.237}{Chen, Erchenko and Gogolev, \S1}.
+We give a direct argument that also works in higher dimensions.
+
+On any closed real hyperbolic $d$-manifold with metric $g_0$ of curvature $-1$, fix a point $o$, let $r=d_{g_0}(o,\cdot)$, and choose a smooth cutoff $\beta$ identically one near zero, supported in $[0,1)$ on the nonnegative axis.
+For small $\varepsilon>0$ put
+\[
+   v_\varepsilon=-r^2\beta(r/\varepsilon),\qquad
+   g_\varepsilon=e^{2v_\varepsilon}g_0.
+\]
+
+Use the zero extension outside the normal ball.
+At $o$, $v_\varepsilon=dv_\varepsilon=0$ and $\nabla^2 v_\varepsilon=-2g_0$.
+The conformal curvature formula gives $-1+2+2=3$ for every two-plane there.
+Outside the ball the curvature is $-1$.
+The metrics converge in $C^1$, with second derivatives uniformly bounded, so their curvatures are uniformly bounded.
+
+For each unit $g_\varepsilon$-geodesic segment of duration one, the time spent inside the ball is $o(1)$ uniformly as $\varepsilon\to0$.
+Otherwise choose a violating sequence with convergent initial data.
+Its geodesics converge on the unit interval to a unit $g_0$-geodesic, since the geodesic vector fields converge uniformly on the relevant compact set to a smooth vector field.
+The limiting segment visits $o$ only at isolated times.
+The indicator of being in the shrinking ball tends to zero almost everywhere.
+Dominated convergence contradicts the assumed lower bound on residence time.
+
+In a parallel $g_\varepsilon$-orthonormal normal frame the curvature matrix consequently differs from $-I$ by $o(1)$ in $L^1[0,1]$ uniformly.
+Variation of constants for the first-order Jacobi system gives the time-one matrix in coordinates $(J+J',J-J')$ as
+\[
+  \begin{pmatrix}eI&0\\0&e^{-1}I\end{pmatrix}+o(1)
+\]
+uniformly.
+To see hyperbolicity directly, write the blocks as $P,Q,R,S$ in row order.
+The graph of a map $Z$ from the first coordinate to the second, $\|Z\|\le1/2$, goes to the graph of
+\[
+ \mathcal G(Z)=(R+SZ)(P+QZ)^{-1}.
+\]
+
+For small $\varepsilon$ this preserves the ball and has Lipschitz constant at most $e^{-2}+o(1)<1$, by the difference formula
+\[
+ \mathcal G(Z)-\mathcal G(Z')
+   =(S-\mathcal G(Z')Q)(Z-Z')(P+QZ)^{-1}.
+\]
+
+Parallel identifications are isometries.
+The induced contraction on continuous sections over the inverse time-one map gives an invariant graph expanding in its first coordinate by at least $e-o(1)>1$.
+Applying the inverse construction with coordinates exchanged gives a complementary contracting graph.
+These graphs are the spaces in the contact plane contracting exponentially under negative and positive integer times respectively, hence invariant under every flow time by commutation and boundedness at fixed times.
+The flow direction supplies the center.
+Thus $g_\varepsilon$ is Anosov for every sufficiently small fixed $\varepsilon>0$.
+The theorem applies separately to each such metric.
+It requires no estimates uniform as $\varepsilon\to0$.
+
+\newpage
+\paragraph{Scope of the finite checks.}
+The companion script tests the order of the Jacobi matrix factors on seven successive curvature intervals and checks transport with scalar jumps.
+In a flat three-dimensional radial model it compares the amplitude recurrence through order six with direct one-dimensional evolution.
+It also checks signed matrix elements, finite Walsh products, the entropy of a two-component mixture and sample truncation inequalities.
+These exact computations illustrate individual identities.
+The geometric estimates, uniform remainders and entropy limit are proved analytically.
+
+\section*{Acknowledgments}
+The authors gratefully acknowledge the assistance of AI tools (Antigravity and Codex) in proof exploration, mathematical verification, and manuscript preparation. All mathematical statements, proofs, and conclusions have been independently verified by the authors, who take full responsibility for the content of this work.
+
+\begingroup\small
+\begin{thebibliography}{WP2}
+\raggedright
+\setlength{\itemsep}{4pt}
+
+\bibitem[A]{A}
+N.~Anantharaman, \doi{10.4007/annals.2008.168.435}{Entropy and the localization of eigenfunctions},
+\emph{Ann. of Math.} (2) \textbf{168} (2008), no.~2, 435--475.
+
+\bibitem[AKN]{AKN}
+N.~Anantharaman, H.~Koch and S.~Nonnenmacher,
+\doi{10.1007/978-90-481-2810-5_1}{Entropy of eigenfunctions},
+in \emph{New Trends in Mathematical Physics}, V.~Sidoravicius (ed.), Springer, Dordrecht, 2009, 1--22.
+\href{https://arxiv.org/abs/0704.1564}{arXiv:0704.1564}.
+
+\bibitem[AN]{AN}
+N.~Anantharaman and S.~Nonnenmacher,
+\doi{10.5802/aif.2340}{Half-delocalization of eigenfunctions for the Laplacian on an Anosov manifold},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{57} (2007), no.~7, 2465--2523.
+
+\bibitem[AM]{AM}
+R.~Assouline and M.~Mazzucchelli,
+\href{https://arxiv.org/abs/2608.09668}{Klingenberg's theorem on Anosov geodesic flows},
+arXiv:2608.09668 (2026).
+
+\bibitem[E]{E}
+S.~Eswarathasan, \doi{10.1007/s00220-025-05467-3}{Entropy of logarithmic modes},
+\emph{Comm. Math. Phys.} \textbf{406} (2025), no.~12, Paper No.~294.
+
+\bibitem[PW1]{PW}
+Q.~Peng and P.~Wu, \emph{A uniform gap above half entropy for quantum limits on closed hyperbolic manifolds}, Zenodo, December 27, 2026, \doi{10.5281/zenodo.25677509}{doi:10.5281/zenodo.25677509}.
+
+\bibitem[PW2]{neg}
+Q.~Peng and P.~Wu, \emph{The half-Ruelle entropy bound for quantum limits in variable negative curvature}, Zenodo, December 27, 2026, \doi{10.5281/zenodo.25679154}{doi:10.5281/zenodo.25679154}.
+
+\bibitem[R1]{R1}
+G.~Rivi\`ere, \doi{10.1215/00127094-2010-056}{Entropy of semiclassical measures in dimension 2},
+\emph{Duke Math. J.} \textbf{155} (2010), no.~2, 271--335.
+
+\bibitem[R2]{R2}
+G.~Rivi\`ere, \doi{10.1007/s00023-010-0055-2}{Entropy of semiclassical measures for nonpositively curved surfaces},
+\emph{Ann. Henri Poincar\'e} \textbf{11} (2010), no.~6, 1085--1116.
+
+\bibitem[WP1]{res}
+P.~Wu and Q.~Peng, \emph{Sharp logarithmic residuals and spectral-window exclusion for zero-entropy quantum limits on hyperbolic manifolds}, Zenodo, December 27, 2026, \doi{10.5281/zenodo.25673162}{doi:10.5281/zenodo.25673162}.
+
+\bibitem[WP2]{WP}
+P.~Wu and Q.~Peng, \emph{Logarithmic quasimodes and zero-entropy limits in negative curvature}, Zenodo, December 27, 2026, \doi{10.5281/zenodo.25673796}{doi:10.5281/zenodo.25673796}.
+
+\bibitem[Z]{Z}
+M.~Zworski, \doi{10.1090/gsm/138}{\emph{Semiclassical Analysis}},
+Graduate Studies in Mathematics \textbf{138}, American Mathematical Society, Providence, RI, 2012.
+\end{thebibliography}
+\endgroup
+\end{document}
