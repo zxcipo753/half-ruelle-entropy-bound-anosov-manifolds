@@ -1,3 +1,5 @@
+Archive: https://doi.org/10.5281/zenodo.25679614 (Concept DOI: https://doi.org/10.5281/zenodo.25679613)
+
 # The half-Ruelle entropy bound on closed Anosov manifolds
 
 Qian Peng and Peiwei Wu · December 27, 2026  
