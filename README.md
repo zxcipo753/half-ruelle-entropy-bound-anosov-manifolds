@@ -1,48 +1,63 @@
-Archive: https://doi.org/10.5281/zenodo.25679614 (Concept DOI: https://doi.org/10.5281/zenodo.25679613)
-
 # The half-Ruelle entropy bound on closed Anosov manifolds
 
 Qian Peng and Peiwei Wu · December 27, 2026  
-Correspondence to [Qian Peng](mailto:z5682221@gmail.com)
+Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Verification script](verify.py) · [Citation metadata](CITATION.cff)
+[Original public deposit](https://doi.org/10.5281/zenodo.25679614) · [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite examples](verify.py) · [Citation metadata](CITATION.cff)
 
-## Theorem
+The deposit contains the Anosov theorem. The manuscript here also includes Theorem 2 on time averages and continuous Green bundles. That extension is outside the cited deposit.
 
-Let the unit-speed geodesic flow $g^t$ on a smooth closed Riemannian manifold of dimension $d\ge 2$ be Anosov. Fix the metric. For every semiclassical limit $\mu$ of normalized states with $\|(-h^2\Delta_g-1)u_h\|_2=o(h/\log(1/h))$, Theorem 1 proves
+## Results
+
+Let $g^t$ be the unit-speed geodesic flow of a fixed smooth closed Riemannian manifold of dimension $d\ge 2$. Write $H_h=-h^2\Delta_g$, $L=\log(1/h)$, and let $D_\mu$ denote the mean sum of positive Lyapunov exponents, counted with multiplicities.
+
+**Theorem 1.** If $g^t$ is Anosov, every semiclassical limit $\mu$ of normalized states with $\|(H_h-1)u_h\|_2=o(h/L)$ satisfies
 
 $$
-h_{\mathrm{KS}}(\mu,g^1)\ \ge\ \frac12 \int_{S^*M}
-\log\left|\det(Dg^1_x|_{E^u_x})\right|\,d\mu(x).
+h_{\mathrm{KS}}(\mu,g^1)\ \ge\ \frac{D_\mu}{2}
+=\frac12 \int_{S^*M}\log\left|\det(Dg^1_x|_{E^u_x})\right|\,d\mu(x).
 $$
 
-This is the inequality proposed by [Anantharaman, Koch and Nonnenmacher, equation (2.6)](https://arxiv.org/abs/0704.1564), written with the forward unstable determinant. It includes Laplace eigenfunctions and applies to the total entropy of a possibly nonergodic limit. A componentwise bound, a strict gain above half and residuals of fixed positive logarithmic width lie outside the claim.
+For eigenfunctions this is the inequality proposed by Anantharaman, Koch and Nonnenmacher in [the published chapter, p. 6, (9)](https://doi.org/10.1007/978-90-481-2810-5_1), numbered [(2.6) in the preprint](https://arxiv.org/abs/0704.1564). The conclusion concerns the whole measure, which may be nonergodic.
 
-## Guide to the proof
+**Theorem 2.** Assume more generally that there are no conjugate points and the Green bundles are continuous. This includes all closed manifolds without focal points. For normalized $v_h$ with $\|(H_h-1)v_h\|_2=o(1)$, evolve by $U(t)=\exp(-it(H_h-1)/(2h))$. Every semiclassical limit of the expectations averaged on intervals $I_h$ with $|I_h|/L\to K\in(0,\infty]$ is an invariant probability on $S^*M$ satisfying
 
-The [strictly negative curvature predecessor](https://doi.org/10.5281/zenodo.25679154) uses pointwise convexity of distance spheres. Here an individual step can contract a wavefront. Sections 2 and 3 compare the polar and unstable Jacobi matrices on every subinterval, then transport each derivative from its time of creation to the endpoint. The two endpoint factors in (7) prevent a loss at each observation.
+$$
+h_{\mathrm{KS}}(\mu,g^1)\ \ge\ \frac{D_\mu}{2}-\frac{d-1}{2K}.
+$$
 
-Section 4 proves the phase-space word estimate (4) at every fixed multiple of logarithmic time. Section 5 interpolates ordered powers and differentiates once to recover a single expectation. Section 6 approximates finite orbit names on a fixed alphabet and passes to metric entropy. Section 7 constructs Anosov metrics with both curvature signs.
+Section 6.3 shows that the coefficient of $1/K$ is optimal as a uniform constant, using $K=1$ and curvature $-1$. For residuals $o(h/L)$ the full half bound follows from (3). For finite scaled residuals, Section 6.2 gives the separate estimate (24) along the subsequence defining the measure.
+
+## Guide to the argument
+
+- Sections 2–3 compare distance spheres with the unstable Jacobi tensor on entire subintervals. A single transport map carries each derivative to the endpoint, even when the wavefront contracts locally.
+- Section 4 proves Proposition 1.1. The radial integration in Section 4.5 saves a factor of $\sqrt h$ in the principal term of (5). The absolute remainder still pays for all $d$ parameters.
+- Sections 5–6 pair the ordered product with the freely propagated state. The derivative in (21) gives a time average. Finite partitions then recover the entropy bound.
+- Section 7 constructs Anosov metrics with both curvature signs. Section 8 treats neutral directions by comparing polar tensors with one Green graph and a positive integral.
+
+For the earlier interpolation argument and the radial construction see [Peng and Wu on negative curvature](https://doi.org/10.5281/zenodo.25679154) and [Wu and Peng on logarithmic quasimodes](https://doi.org/10.5281/zenodo.25673796).
 
 ## Reproduction
 
-The LaTeX file contains its bibliography. From this directory, with Tectonic and a locally cached TeX bundle, run
+The source contains its bibliography. From this directory, with Tectonic and a cached TeX bundle, run
 
 ~~~sh
 tectonic --only-cached main.tex
 python3 -I -B verify.py
 ~~~
 
-The script uses the Python 3 standard library and exact rational or integer arithmetic. Run with assertions enabled. A successful run prints seven PASS lines and exits with status zero.
+The script uses the Python 3 standard library with assertions enabled. A successful run prints nine PASS lines and exits with status zero.
 
-| Test | Scope |
+| Check | Finite scope |
 | --- | --- |
-| Jacobi transfer | Seven sampled layers and 21 subintervals, including noncommuting factors and a decrease in polar area |
-| Tensor transport | A radial slot, scalar jumps including zero, and inhomogeneous terms |
-| Radial evolution | Direct polynomial evolution versus normalized transport through order six in flat dimension three |
-| Reflection histories | The first two derivatives for 2,046 signed paths |
-| Walsh products | Site contractions and scalar moments for 1,364 nonempty two-site words, with norm checks on revisits |
-| Mixture | Entropy and expansion for two components at five fixed lengths |
-| Truncation | 144 parameter choices for the remainder order and interpolation exponent |
+| Jacobi transfer | Seven layers and 21 subintervals, including local focusing |
+| Tensor transport | A neutral slot, inhomogeneous jumps and a zero multiplier |
+| Radial evolution | Two polynomial recurrences through order six in a flat three-dimensional model |
+| Reflection histories | First and second derivatives for 2,046 signed paths |
+| Walsh products | Weights and scalar moments for 1,364 nonempty words |
+| Mixture | Entropy and expansion for a two-component model |
+| Truncation | 144 choices testing absolute remainder and principal exponents separately |
+| Moving final vector | Zeroth and first moments of 1,022 ordered products under a rational rotation |
+| Graph coordinates | Discrete symplectic products, 16 restarts and 12 flat comparisons |
 
-These are finite consistency checks. The script does not prove the geometric estimates, control a semiclassical remainder or establish the limiting entropy inequality. The proof is analytic throughout.
+The script checks exact algebra in samples. The geometry, operator estimates, localization, entropy and limiting arguments are proved analytically.

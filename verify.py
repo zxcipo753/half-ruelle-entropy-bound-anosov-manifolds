@@ -338,6 +338,82 @@ def mixture():
     print("PASS  exact entropy of a 1:2 mixture with two expansion rates")
 
 
+def moving_pair():
+    """One observation in a word. Neither end vector is fixed by U."""
+    u = ((F(5, 13),), (F(12, 13),))
+    scores = (-3, 2)
+    v = u
+    amplitudes = [F(1), F(0)]
+    pairs = 0
+    for n in range(1, 10):
+        # The averaged insertion is computed on the freely evolving vector.
+        amplitudes[1] += sum(s*v[i][0]**2 for i, s in enumerate(scores))
+        v = mul(rot, v)
+        assert v != u
+        terminal = mul(transpose(rot), v)
+        moments = [F(0), F(0)]
+        for w in product(range(2), repeat=n):
+            z = terminal[w[-1]][0]*u[w[0]][0]
+            for i, j in zip(w, w[1:]):
+                z *= rot[j][i]
+            moments[0] += z
+            moments[1] += z*sum(scores[i] for i in w)
+            pairs += 1
+        assert moments == amplitudes
+    assert pairs == 1022
+    print("PASS  moving final vector, 1022 ordered products")
+
+
+def green():
+    """Symplectic transfer in graph coordinates, with a neutral channel.
+
+    Each step has a flat direction and an expanding direction. In the flat
+    direction the shear grows linearly. Products with rotated frames are
+    discrete symplectic models, not geometric realizations.
+    """
+    def shear(p):
+        return blocks(I, p, Z, I)
+
+    def linear(b):
+        return blocks(b, Z, Z, transpose(inv(b)))
+
+    def rotate(m, r):
+        return mul(r, m, transpose(r))
+
+    # A step is diag(b,b^-*) times a positive shear. Compute its cumulative
+    # shear independently by pulling each increment to the initial frame.
+    z = diag(1, 1, 1, 1)
+    p, b = Z, I
+    count = 0
+    for r in (I, rot, transpose(rot), I):
+        step_b = rotate(diag(2, 1), r)
+        step_p = rotate(diag(F(3, 8), 1), r)
+        z = mul(linear(step_b), shear(step_p), z)
+        p = add(p, mul(inv(b), step_p, transpose(inv(b))))
+        b = mul(step_b, b)
+        assert p == transpose(p) and p[0][0] > 0 and det(p) > 0
+        assert z == mul(linear(b), shear(p))
+        if count == 0:
+            assert pair(z, Z, I)[0] == diag(F(3, 4), 1)
+        # H = E E^* may be singular, and PH need not be symmetric.
+        for e in (Z, diag(0, 1), rotate(diag(1, 0), rot),
+                  ((F(1), F(2)), (F(-1), F(1)))):
+            h = mul(e, transpose(e))
+            m = add(I, mul(p, h))
+            alt = add(I, mul(transpose(e), p, e))
+            assert det(m) == det(alt) >= 1
+            assert inv(m) == sub(I, mul(p, e, inv(alt), transpose(e)))
+            assert pair(z, I, h)[0] == mul(b, m)
+            count += 1
+    assert count == 16
+    # The flat polar tensor A(t)=t I and U_r=I/r.
+    for u, s in product([1, 3, 19], [0, 1, 17, 89]):
+        assert mul(scale(u+s, I), inv(scale(u, I))) == add(
+            I, mul(scale(s, I), inv(scale(u, I))))
+    print("PASS  graph coordinates, 16 restarts and 12 flat comparisons")
+
+
+
 def budgets():
     # Sample all sides of the two separate power constraints. The estimates
     # in the proof allow arbitrary constants in front of log(1/h).
@@ -353,8 +429,8 @@ def budgets():
             assert n > 0 and n*T <= K*L < (n+1)*T
             assert p*L - cost*n > L
             # Bound the finite floor error in the coefficient of sigma.
-            limiting = F(d*T, 2)/K
-            actual = F(d*L, 2*n)
+            limiting = F((d-1)*T, 2)/K
+            actual = F((d-1)*L, 2*n)
             assert 0 <= actual-limiting < limiting/n
     print("PASS  144 truncation and interpolation budgets")
 
@@ -366,4 +442,6 @@ if __name__ == "__main__":
     walsh()
     mixture()
     budgets()
+    moving_pair()
+    green()
     print("All exact finite checks passed. Analytic estimates are in the manuscript.")
