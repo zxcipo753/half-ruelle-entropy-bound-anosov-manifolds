@@ -1,0 +1,29 @@
+{
+  "title": "The half-Ruelle entropy bound on closed Anosov manifolds",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-27",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "Every semiclassical measure of Laplace eigenfunctions on a closed manifold with Anosov geodesic flow has entropy at least half the mean sum of its positive Lyapunov exponents. The same bound holds for quasimodes of width o(h/|log h|) and extends to manifolds without conjugate points with continuous Green bundles. A one-step trace-distance estimate for mixed states gives sharp uniform bounds for logarithmic time averages and for the loss in terms of the spectral residual. A construction using two closed geodesics with different expansion rates proves optimality of the residual coefficient in each dimension.",
+  "keywords": [
+    "quantum limits",
+    "Kolmogorov–Sinai entropy",
+    "Anosov geodesic flows",
+    "Green bundles",
+    "semiclassical measures"
+  ],
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "version": "2.1.0"
+}
