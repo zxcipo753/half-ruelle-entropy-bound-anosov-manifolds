@@ -15,7 +15,7 @@
       "affiliations": []
     }
   ],
-  "description": "Every semiclassical measure of Laplace eigenfunctions on a closed manifold with Anosov geodesic flow has entropy at least half the mean sum of its positive Lyapunov exponents. The same bound holds for quasimodes of width o(h/|log h|) and extends to manifolds without conjugate points with continuous Green bundles. A one-step trace-distance estimate for mixed states gives sharp uniform bounds for logarithmic time averages and for the loss in terms of the spectral residual. A construction using two closed geodesics with different expansion rates proves optimality of the residual coefficient in each dimension.",
+  "description": "Every semiclassical measure of Laplace eigenfunctions on a smooth closed manifold with Anosov geodesic flow has entropy at least half the mean sum of its positive Lyapunov exponents. The same bound holds for quasimodes of residual o(h/|log h|) and extends to manifolds without conjugate points with continuous Green bundles. A one-step trace-distance estimate yields sharp uniform losses for time averages and spectral residuals. The distribution of entropy and expansion over the ergodic components yields a stronger bound for approximate returns in Bures distance. For flow-ergodic limits the sharp spectral residual coefficient is (d−1)/(4π). A construction along a typical orbit realizes each flow-ergodic probability on any smooth closed manifold with scaled residual at most 2π times its largest Lyapunov exponent in the limit. On products of surfaces satisfying the geometric hypotheses, this cost is exact for every flow-ergodic zero-entropy limit. Given any two distinct positive exponents a and b, a closed geodesic on a negatively curved three-manifold can instead have exact cost π(a+b).",
   "keywords": [
     "quantum limits",
     "Kolmogorov–Sinai entropy",
@@ -25,5 +25,5 @@
   ],
   "license": "cc-by-4.0",
   "language": "eng",
-  "version": "2.1.0"
+  "version": "2.1.1"
 }
